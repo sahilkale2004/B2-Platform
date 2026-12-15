@@ -1292,7 +1292,7 @@
             }
 
             async function fetchProperties() {
-                const BASE_URL = `${window.API_BASE_URL || 'https://project2-mj7h.onrender.com'}/api/commercial`;
+                const BASE_URL = `${window.API_BASE_URL || 'http://localhost:3000'}/api/commercial`;
                 try {
                     const response = await fetch(`${BASE_URL}/all-public`, {
                         headers: { 'Content-Type': 'application/json', 'authorization': `Bearer ${token}` }

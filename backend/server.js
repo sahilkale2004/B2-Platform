@@ -17,7 +17,10 @@ import subscriptionRoutes from "./routes/subscriptionRoutes.js";
 import propertyRoutes from "./routes/propertyRoutes.js";
 import "./subscriptionCron.js";
 
-dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+dotenv.config({ path: path.join(__dirname, ".env") });
 
 // --- FOOLPROOF: Environment Validation ---
 const REQUIRED_ENV = [
@@ -36,8 +39,10 @@ if (missingEnv.length > 0) {
 
 const app = express(); // Initialize Express app
 
-// IMPORTANT: Trust the reverse proxy (Render) so express-rate-limit works correctly
-app.set('trust proxy', 1);
+// Trust reverse proxy only in production (e.g., Render)
+if (process.env.NODE_ENV === "production") {
+  app.set('trust proxy', 1);
+}
 
 // Apply global limiter to all routes
 app.use(globalLimiter);
@@ -47,7 +52,7 @@ app.use(express.json());
 app.use(cookieParser());
 
 // Serve frontend static files
-const frontendPath = path.join(process.cwd(), "..", "frontend");
+const frontendPath = path.join(__dirname, "..", "frontend");
 app.use(express.static(frontendPath));
 
 app.get('/pricing', (req, res) => res.sendFile(path.join(frontendPath, 'pricing.html')));
@@ -78,7 +83,7 @@ mongoose.connect(process.env.MONGODB_URI)
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  console.log(`Server is running locally at http://localhost:${PORT}`);
 });
 
 // Global error handler to ensure JSON response for all errors

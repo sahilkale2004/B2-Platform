@@ -1,4 +1,4 @@
-import https from 'https';
+import http from 'http';
 
 const data = JSON.stringify({
   mobileNumber: "+917021062721",
@@ -6,8 +6,8 @@ const data = JSON.stringify({
 });
 
 const options = {
-  hostname: 'project2-mj7h.onrender.com',
-  port: 443,
+  hostname: 'localhost',
+  port: 3000,
   path: '/api/users/admin-login',
   method: 'POST',
   headers: {
@@ -16,7 +16,7 @@ const options = {
   }
 };
 
-const req = https.request(options, (res) => {
+const req = http.request(options, (res) => {
   console.log(`Status Code: ${res.statusCode}`);
   res.on('data', (d) => {
     process.stdout.write(d);

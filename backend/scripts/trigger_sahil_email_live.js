@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://project2-mj7h.onrender.com";
+const API_BASE_URL = "http://localhost:3000";
 
 async function executeTest() {
     const testUser = {
