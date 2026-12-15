@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DSA BUILDER: Your premier platform for real estate in Mumbai. Find residential apartments, commercial offices, and shops for buy or rent. Expert advice and extensive inventory.">
+    <meta name="keywords" content="DSA BUILDER, Real Estate Mumbai, Buy Property Mumbai, Rent Apartment Mumbai, Commercial Space Mumbai, Residential Projects, Mumbai Properties">
+    <meta name="theme-color" content="#FFFDF9">
+    <meta name="author" content="DSA BUILDER">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.dsabuilder.online/">
+    <meta property="og:title" content="DSA BUILDER | Top Real Estate Listings in Mumbai - Residential & Commercial">
+    <meta property="og:description" content="Find your dream home or commercial space with DSA BUILDER in Mumbai. Premium real estate services, residential apartments, and commercial offices.">
+    <meta property="og:image" content="https://www.dsabuilder.online/img/DSA.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.dsabuilder.online/">
+    <meta property="twitter:title" content="DSA BUILDER | Real Estate Listings">
+    <meta property="twitter:description" content="Find your dream home or commercial space with DSA BUILDER. Expert real estate services in Mumbai.">
+    <meta property="twitter:image" content="https://www.dsabuilder.online/img/DSA.png">
+
+    <link rel="canonical" href="https://www.dsabuilder.online/">
+    <title>DSA BUILDER | Best Real Estate Agency in Mumbai - Residential & Commercial Properties</title>
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "DSA BUILDER",
+      "image": "https://www.dsabuilder.online/img/DSA.png",
+      "@id": "https://www.dsabuilder.online/",
+      "url": "https://www.dsabuilder.online/",
+      "telephone": "+91 8433731810, +91 9137900608",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Pokhran Road No.1, Eastern Express Highway, Thane West",
+        "addressLocality": "Thane",
+        "addressRegion": "MH",
+        "postalCode": "400606",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 19.2148,
+        "longitude": 72.9734
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "09:00",
+        "closes": "19:00"
+      }
+    }
+    </script>
+    <link rel="icon" href="img/DSA.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- Premium Design System — Light Warm Theme --- */
+        :root {
+            /* Palette */
+            --primary: #FFFDF9;
+            --primary-light: #F7F3EE;
+            --accent: #C9A86C;
+            --accent-dark: #A6853A;
+            --accent-glow: rgba(201, 168, 108, 0.35);
+            --success: #2ECC71;
+            --danger: #E74C3C;
+            --text-main: #1A1A2E;
+            --text-muted: #6B7280;
+            --glass-bg: rgba(255, 253, 249, 0.92);
+            --glass-border: rgba(201, 168, 108, 0.3);
+            --card-bg: rgba(255, 253, 249, 0.97);
+            --input-bg: #FFFFFF;
+            --shadow-lg: 0 20px 60px rgba(26, 26, 46, 0.1);
+
+            /* Typography */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+
+            /* Spacing & Radius */
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        /* --- Reset & Base --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(ellipse at 15% 30%, rgba(201, 168, 108, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 70%, rgba(247, 243, 238, 0.8) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: var(--radius-sm);
+            /* box-shadow: 0 4px 12px rgba(0,0,0,0.2); */
+        }
+
+        .logo span {
+            color: var(--text-main);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-dark);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-main);
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px 60px;
+            position: relative;
+            /* Use a high quality generic image or abstract gradient if user image not available, 
+               but reverting to the original logic which had a background image on body. 
+               We kept body background, so hero transparent is fine, but let's add a slight spotlight. */
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 900px;
+            padding: 3rem;
+            background: rgba(255, 253, 249, 0.88);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 25px 80px rgba(26, 26, 46, 0.18);
+            backdrop-filter: blur(20px);
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-container h1 {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .hero-container h2 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--accent-dark);
+            margin-bottom: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-container p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .rent-btn,
+        .buy-btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 160px;
+            justify-content: center;
+            font-family: var(--font-heading);
+        }
+
+        .rent-btn {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .buy-btn {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent-dark);
+        }
+
+        .rent-btn:hover {
+            transform: translateY(-2px);
+            background: var(--accent-dark);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        .buy-btn:hover {
+            background: rgba(201, 168, 108, 0.12);
+            transform: translateY(-2px);
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- About Section --- */
+        .about-section {
+            padding: 100px 2rem;
+            background: var(--primary-light);
+            position: relative;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+        }
+
+        .section-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--text-main);
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            font-style: italic;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        .about-content {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-content h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background: #2D2A24;
+            padding: 4rem 2rem 2rem;
+            border-top: 3px solid var(--accent);
+            color: #A89880;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-left {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .footer-logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+        }
+
+        .footer-description {
+            line-height: 1.7;
+            max-width: 350px;
+        }
+
+        .footer h3 {
+            font-family: var(--font-heading);
+            color: #EDE8DF;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-nav,
+        .contact-info {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-nav a {
+            color: #A89880;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-nav a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .contact-item i {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #EDE8DF;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(201, 168, 108, 0.4);
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(201, 168, 108, 0.2);
+            font-size: 0.9rem;
+            color: #A89880;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 900px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--glass-bg);
+                backdrop-filter: blur(16px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-top: 1px solid var(--glass-border);
+                transform: translateY(-20px);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero {
+                padding: 100px 15px 40px;
+            }
+
+            .hero-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-container h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-container h2 {
+                font-size: 1.2rem;
+            }
+
+            .buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .rent-btn, .buy-btn {
+                width: 100%;
+            }
+
+            .about-section {
+                padding: 60px 1.5rem;
+            }
+
+            .about-content {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <a href="index.html">
+                <img src="img/DSA.png" alt="DSA BUILDER - Premier Real Estate Agency in Mumbai">
+                <span style="position: relative; top: -15px;">DSA BUILDER</span>
+            </a>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="housingLogin.html">Login</a></li>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero" id="home">
+            <div class="hero-container">
+                <h1>DSA BUILDER - Your Trusted Real Estate Partner in Mumbai</h1>
+                <h2>More Inventory. More Profit. Less Effort.</h2>
+                <p>Your One-Stop Solution For Finding Your Dream Home - Hassle-Free.</p>
+                <div class="buttons">
+                    <a href="housingLogin.html" class="rent-btn">Residential</a>
+                    <!-- <a href="commercialLogin.html" class="buy-btn">Commercial</a> -->
+                </div>
+            </div>
+        </div>
+
+        <section class="about-section" id="about">
+            <div class="section-container">
+                <h2 class="section-title">About Us</h2>
+                <div class="about-content">
+                    <h3>Our Story</h3>
+                    <p>For over 15 years, we've been helping families find their dream homes and investors discover
+                        profitable opportunities. Our team combines deep local market knowledge with cutting-edge technology
+                        to deliver exceptional results.</p>
+                    <p>We understand that buying or selling a property is one of life's most significant decisions. That's
+                        why we're committed to providing personalized service, honest advice, and unwavering support
+                        throughout your real estate journey.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-logo">
+                        <img src="img/DSA.png" alt="DSA BUILDER Footer Logo">
+                        <span>DSA BUILDER</span>
+                    </div>
+                    <p class="footer-description">
+                        Your trusted partner in finding the perfect property. We combine years of experience with modern
+                        technology to help you buy, sell, or rent with confidence.
+                    </p>
+                    <div class="footer-copyright">
+                        © 2025 DSA BUILDER. All rights reserved.
+                    </div>
+                </div>
+
+                <div class="footer-center">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-nav">
+                        <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+                        <li><a href="login.html"><i class="fas fa-sign-in-alt"></i>Admin</a></li>
+                        <li><a href="https://www.dsaenterprises.online/" target="_blank"><i class="fas fa-external-link-alt"></i> DSA Enterprises</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-right">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-info">
+                        <div class="contact-item" style="align-items: flex-start;">
+                            <i class="fas fa-map-marker-alt" style="margin-top: 4px;"></i>
+                            <span>Pokhran Road No.1, Eastern Express Highway, Thane West, Maharashtra 400606</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>
+                                <a href="mailto:dsabuilder.support@gmail.com"
+                                    style="text-decoration: none; color: inherit;">dsabuilder.support@gmail.com</a>
+                            </span>
+                        </div>
+                        <div class="contact-item" style="align-items: flex-start;">
+                            <i class="fas fa-phone" style="margin-top: 4px;"></i>
+                            <span>
+                                <a href="tel:+918433731810" style="text-decoration: none; color: inherit;">+91 8433731810</a><br>
+                                <a href="tel:+919137900608" style="text-decoration: none; color: inherit;">+91 9137900608</a>
+                            </span>
+                        </div>
+                        <div class="contact-item" style="align-items: flex-start;">
+                            <i class="fas fa-clock" style="margin-top: 4px;"></i>
+                            <span>
+                                9:00AM to 7:00PM<br>
+                                <span style="font-size: 0.8rem; color: #A89880; display: block; margin-top: 2px;">(Sales and support responses are prioritized during business hours)</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://wa.link/qykos7" class="social-link" title="Whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.facebook.com/share/14R1w7XsyMb/" class="social-link" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/dsa.builder?igsh=N3pidmZ6YjY2MDc=&utm_source=ig_contact_invite"
+                            class="social-link" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                Privacy Policy | Terms of Service
+            </div>
+        </div>
+    </footer>
+    <script>
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

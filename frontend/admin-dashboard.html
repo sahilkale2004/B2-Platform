@@ -1,0 +1,2794 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Panel for Real Estate User Management">
+    <meta name="theme-color" content="#FFFDF9">
+    <link rel="icon" href="img/DSA.png" type="image/x-icon">
+    <title>DSA BUILDER - Admin Panel</title>
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- PDF & Excel Generation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+
+    <style>
+        /* --- Premium Design System — Light Warm Theme --- */
+        :root {
+            --primary: #FFFDF9;
+            --primary-light: #F7F3EE;
+            --accent: #C9A86C;
+            --accent-dark: #A6853A;
+            --accent-glow: rgba(201, 168, 108, 0.35);
+            --success: #2ECC71;
+            --danger: #E74C3C;
+            --text-main: #1A1A2E;
+            --text-muted: #6B7280;
+            --glass-bg: rgba(255, 253, 249, 0.92);
+            --glass-border: rgba(201, 168, 108, 0.3);
+            --card-bg: rgba(255, 253, 249, 0.97);
+            --input-bg: #FFFFFF;
+            --shadow-lg: 0 20px 60px rgba(26, 26, 46, 0.1);
+
+            /* Typography */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+
+            /* Spacing & Radius */
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 8px;
+        }
+
+        /* --- Base & Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image:
+                radial-gradient(ellipse at 15% 30%, rgba(201, 168, 108, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 70%, rgba(247, 243, 238, 0.8) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo img {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-main);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        /* --- Main Content --- */
+        main {
+            flex-grow: 1;
+            padding: 2rem;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .dashboard-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* --- Dashboard Cards --- */
+        .dashboard-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .card-header h3 {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        .card-body {
+            padding: 0;
+            /* Table fills the card */
+        }
+
+        /* --- Forms & Search --- */
+        .search-form {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-end;
+            padding: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .search-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .search-input {
+            padding: 0.8rem 1rem;
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+            font-size: 1rem;
+            font-family: var(--font-body);
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .dropdown {
+            position: relative;
+            width: 100%;
+        }
+
+        .dropdown-btn {
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-main);
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: var(--primary-light);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            margin-top: 0.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s ease;
+            z-index: 100;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .dropdown.active .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-option {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            color: var(--text-muted);
+        }
+
+        .dropdown-option:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-family: var(--font-heading);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--accent-glow);
+            filter: brightness(1.1);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+        }
+
+        .btn-secondary {
+            background: #F0EBE3;
+            border: 1px solid rgba(201, 168, 108, 0.4);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .btn:disabled,
+        .btn-secondary:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* --- Tables --- */
+        .data-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .data-table th {
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .data-table td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .data-table tr:hover td {
+            background: rgba(201, 168, 108, 0.06);
+        }
+
+        .status-active {
+            color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-inactive,
+        .status-unknown {
+            color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* --- Side Panels --- */
+        .side-panel {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            right: 0;
+            top: 0;
+            background: var(--primary-light);
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            overflow-x: hidden;
+            transition: 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--glass-border);
+        }
+
+        .side-panel.open {
+            width: 400px;
+        }
+
+        .panel-header {
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-header span {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover {
+            color: var(--text-main);
+        }
+
+        .panel-content {
+            padding: 2rem;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .panel-content form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .panel-content label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .panel-content input,
+        .panel-content select {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            margin-top: 4rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-logo img {
+            width: 40px;
+        }
+
+        .footer h3 {
+            font-family: var(--font-heading);
+            margin-bottom: 1rem;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* --- Custom Popup --- */
+        #custom-popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        /* --- Time Filter Buttons --- */
+        .time-filter-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .time-filter-btn {
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: var(--font-body);
+        }
+
+        .time-filter-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .time-filter-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        #custom-popup-overlay.popup-visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .custom-popup-card {
+            background-color: var(--primary-light);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--glass-border);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        #custom-popup-overlay.popup-visible .custom-popup-card {
+            transform: scale(1);
+        }
+
+        .custom-popup-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary-light);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                border-bottom: 1px solid var(--glass-border);
+                transform: translateY(-20px);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .side-panel.open {
+                width: 100%;
+            }
+
+            /* Mobile Table Card View */
+            .data-table,
+            .data-table thead,
+            .data-table tbody,
+            .data-table th,
+            .data-table td,
+            .data-table tr {
+                display: block;
+            }
+
+            .data-table thead {
+                display: none;
+            }
+
+            .data-table tr {
+                border: 1px solid var(--glass-border);
+                margin-bottom: 1rem;
+                background: rgba(255, 255, 255, 0.02);
+                border-radius: var(--radius-sm);
+            }
+
+            .data-table td {
+                padding-left: 50%;
+                position: relative;
+                text-align: right;
+                border: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .data-table td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 10px;
+                top: 50%;
+                transform: translateY(-50%);
+                font-weight: 600;
+                color: var(--text-muted);
+            }
+        }
+
+        /* Excel Bulk Upload Custom Styles */
+        #excelUploadPanel.open {
+            width: 600px;
+        }
+        @media (max-width: 768px) {
+            #excelUploadPanel.open {
+                width: 100%;
+            }
+        }
+        
+        /* City item styles */
+        .city-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+        }
+        .city-item:hover {
+            background: rgba(255, 255, 255, 0.7);
+            border-color: var(--accent);
+        }
+        .delete-city-btn {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .delete-city-btn:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <a onclick="history.back()" style="cursor: pointer; margin-right: 0.5rem;">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <a>
+                <img src="img/DSA.png" alt="Logo">
+                <span>DSA BUILDER</span>
+            </a>
+        </div>
+        <ul class="nav-links">
+
+            <li><a href="#" id="addBuilderBtn"><i class="fas fa-hammer"></i> Add Builder</a></li>
+            <li><a href="#" id="addCityBtn"><i class="fas fa-city"></i> Add City</a></li>
+            <li><a href="#" id="viewRegisteredUsersBtn"><i class="fas fa-users"></i> Users</a></li>
+            <li><a href="#" id="excelUploadBtn"><i class="fas fa-file-excel"></i> Bulk Import</a></li>
+            <li><a href="commercialFlats.html">Commercial</a></li>
+            <li><a href="housingFlats.html">Residential</a></li>
+            <li><a href="#home">Home</a></li>
+            <li>
+                <a href="admin.html" id="profileIcon"><i class="fa fa-user"></i></a>
+            </li>
+        </ul>
+
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Popup -->
+    <div id="custom-popup-overlay" class="popup-hidden">
+        <div class="custom-popup-card">
+            <div class="custom-popup-content">
+                <h3 id="popup-title" style="margin-bottom: 1rem; font-family: var(--font-heading);">Notification</h3>
+                <p id="popup-message"></p>
+            </div>
+            <div class="custom-popup-buttons">
+                <button id="popup-ok-btn" class="btn">OK</button>
+                <button id="popup-close-btn" class="btn btn-danger" style="display: none;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <div class="dashboard-container">
+            <!-- Search & Filter Card -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3>User Search</h3>
+                </div>
+                <div class="card-body">
+                    <form class="search-form" onsubmit="event.preventDefault();">
+                        <div class="search-group">
+                            <label for="mobileSearch" class="search-label">Mobile Number</label>
+                            <input type="tel" class="search-input" id="mobileSearch" name="mobile"
+                                placeholder="e.g., 9876543210" pattern="[6789]\d{9}" maxlength="10">
+                        </div>
+                        <div class="search-group">
+                            <label class="search-label">Account Status</label>
+                            <div class="dropdown" id="accountStatusFilter">
+                                <div class="dropdown-btn">
+                                    <span>All Statuses</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="dropdown-content">
+                                    <div class="dropdown-option" data-value="">All Statuses</div>
+                                    <div class="dropdown-option" data-value="active">Active</div>
+                                    <div class="dropdown-option" data-value="inactive">Inactive</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn" id="searchBtn">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Recent Activity Card -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3>Recent Interest Activity</h3>
+                    <div class="time-filter-group" id="timeFilterGroup">
+                        <button class="time-filter-btn active" data-filter="all">All Time</button>
+                        <button class="time-filter-btn" data-filter="today">Today</button>
+                        <button class="time-filter-btn" data-filter="week">This Week</button>
+                        <button class="time-filter-btn" data-filter="month">This Month</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="data-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>User Name</th>
+                                    <th>Contact</th>
+                                    <th>Type</th>
+                                    <th>Owner Contact</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clicksBody">
+                                <!-- Dynamic Data -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Pagination -->
+                    <div class="pagination-controls" id="analyticsPagination"
+                        style="display: flex; justify-content: flex-end; gap: 10px; padding: 1.5rem;">
+                        <button class="btn btn-secondary btn-sm" id="prevAnalyticsBtn" disabled>Previous</button>
+                        <span id="analyticsPageInfo" style="align-self: center; font-size: 0.9rem;">Page 1</span>
+                        <button class="btn btn-secondary btn-sm" id="nextAnalyticsBtn" disabled>Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registered Users Card (Initially Hidden) -->
+            <div class="dashboard-card" id="registeredUsersCard" style="display: none;">
+                <div class="card-header">
+                    <h3>All Registered Users</h3>
+                    <button class="btn btn-sm" id="exportRegisteredUsersBtn"><i class="fas fa-download"></i> Export
+                        PDF</button>
+                </div>
+                <div class="card-body">
+                    <div class="data-table-wrapper">
+                        <table class="data-table" id="registeredUsersTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Mobile Number</th>
+                                    <th>Registration Date</th>
+                                    <th>Subscription Status</th>
+                                    <th>Subscription Expiry</th>
+                                    <th>Type</th>
+                                </tr>
+                            </thead>
+                            <tbody id="registeredUsersBody">
+                                <!-- Dynamic Data -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Management Card (Now shows Builders) -->
+            <div class="dashboard-card" id="userHelper">
+                <div class="card-header">
+                    <h3>Builder Management</h3>
+                </div>
+                <div class="card-body">
+                    <div class="data-table-wrapper">
+                        <table class="data-table" id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Contact</th>
+                                    <th>Email</th>
+                                    <th>Date Joined</th>
+                                    <th>User Type</th>
+                                    <th>Plan Expiry</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersBody">
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Pagination -->
+                    <div class="pagination-controls" id="usersPagination"
+                        style="display: flex; justify-content: flex-end; gap: 10px; padding: 1.5rem;">
+                        <button class="btn btn-secondary btn-sm" id="prevUsersBtn" disabled>Previous</button>
+                        <span id="usersPageInfo" style="align-self: center; font-size: 0.9rem;">Page 1</span>
+                        <button class="btn btn-secondary btn-sm" id="nextUsersBtn" disabled>Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Side Panels -->
+
+    <!-- Profile Panel -->
+    <div id="profilePanel" class="side-panel">
+        <div class="panel-header">
+            <span>My Profile</span>
+            <button class="close-btn" id="closeProfileBtn">&times;</button>
+        </div>
+        <div class="panel-content">
+            <label for="profileName">Name</label>
+            <input type="text" id="profileName" readonly>
+
+            <label for="profileMobile">Mobile Number</label>
+            <input type="text" id="profileMobile" readonly>
+
+            <label for="profilePassword">Password</label>
+            <div style="position: relative;">
+                <input type="password" id="profilePassword" value="*******" disabled>
+                <i class="fas fa-eye-slash" id="togglePassword"
+                    style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-muted);"></i>
+            </div>
+
+            <button id="logoutBtn" class="btn btn-danger" style="width: 100%; margin-top: 2rem;">Logout</button>
+        </div>
+    </div>
+
+
+
+    <!-- Add Builder Modal (Side Panel) -->
+    <div id="addBuilderModal" class="side-panel">
+        <div class="panel-header">
+            <span>Add New Builder</span>
+            <button class="close-btn" id="closeAddBuilderBtn">&times;</button>
+        </div>
+        <div class="panel-content">
+            <form id="addBuilderForm">
+                <label for="newBuilderName">Full Name</label>
+                <input type="text" id="newBuilderName" required>
+
+                <label for="newBuilderMobile">Mobile Number</label>
+                <input type="tel" id="newBuilderMobile" pattern="[6789]\d{9}" maxlength="10" required>
+
+                <label for="newBuilderEmail">Email Address</label>
+                <input type="email" id="newBuilderEmail" required>
+
+                <label for="newBuilderPassword">Password</label>
+                <input type="password" id="newBuilderPassword" required minlength="6">
+
+                <label for="newBuilderPlan">Subscription Plan</label>
+                <select id="newBuilderPlan" required>
+                    <option value="free">Free Plan (Default)</option>
+                    <option value="silver">Silver Plan</option>
+                    <option value="gold">Gold Plan</option>
+                    <option value="platinum">Platinum Plan</option>
+                </select>
+
+                <button type="submit" class="btn" style="margin-top: 2rem;">Register Builder</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add City Modal (Side Panel) -->
+    <div id="addCityModal" class="side-panel">
+        <div class="panel-header">
+            <span>Add New City</span>
+            <button class="close-btn" id="closeAddCityBtn">&times;</button>
+        </div>
+        <div class="panel-content">
+            <form id="addCityForm">
+                <label for="newCityName">City Name</label>
+                <input type="text" id="newCityName" required placeholder="e.g. Mira Road East">
+
+                <button type="submit" class="btn" style="margin-top: 2rem;">Add City</button>
+            </form>
+            <div class="existing-cities-section" style="margin-top: 2.5rem; border-top: 1px solid var(--glass-border); padding-top: 1.5rem;">
+                <h3 style="font-family: var(--font-heading); font-size: 1.1rem; color: var(--text-main); margin-bottom: 1rem;">Existing Cities</h3>
+                <div id="existingCitiesList" style="display: flex; flex-direction: column; gap: 0.8rem; max-height: 350px; overflow-y: auto; padding-right: 0.5rem;">
+                    <!-- Dynamically populated cities will go here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit User Modal (Side Panel) -->
+    <div id="editUserModal" class="side-panel">
+        <div class="panel-header">
+            <span>Edit User</span>
+            <button class="close-btn" id="closeEditUserBtn">&times;</button>
+        </div>
+        <div class="panel-content">
+            <form id="editUserForm">
+                <input type="hidden" id="editUserId">
+                <p style="margin-bottom: 1rem; color: var(--text-main);">User: <span id="editUserNameDisplay"
+                        style="font-weight:700;"></span></p>
+
+                <label for="editUserPassword">New Password (leave blank to keep current)</label>
+                <input type="text" id="editUserPassword" placeholder="Enter new password">
+
+                <label for="editUserExpiry">Plan Expiry Date</label>
+                <input type="date" id="editUserExpiry">
+
+                <button type="submit" class="btn" style="margin-top: 2rem;">Update User</button>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Subscription Plan Edit Modal (Side Panel) -->
+    <div id="subscriptionPlanModal" class="side-panel">
+        <div class="panel-header">
+            <span>Edit Subscription Plan</span>
+            <button class="close-btn" id="closeSubscriptionPlanBtn">&times;</button>
+        </div>
+        <div class="panel-content">
+            <form id="subscriptionPlanForm">
+                <input type="hidden" id="subscriptionPlanUserId">
+                <p
+                    style="margin-bottom: 1.5rem; color: var(--text-main); padding: 1rem; background: rgba(139, 92, 246, 0.1); border-radius: var(--radius-sm); border: 1px solid rgba(139, 92, 246, 0.3);">
+                    User: <span id="subscriptionPlanUserName" style="font-weight:700;"></span>
+                </p>
+
+                <label for="subscriptionPlanSelect">Select Plan</label>
+                <select id="subscriptionPlanSelect" required>
+                    <option value="">-- Choose a Plan --</option>
+                </select>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn" style="flex: 1;">Update Plan</button>
+                    <button type="button" class="btn btn-secondary"
+                        onclick="document.getElementById('closeSubscriptionPlanBtn').click()"
+                        style="flex: 1;">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Analytics Side Panel -->
+    <div id="userAnalyticsPanel" class="side-panel">
+        <div class="panel-header">
+            <span>Interest Analytics</span>
+            <button class="close-btn" id="closeUserAnalyticsBtn">&times;</button>
+        </div>
+        <div class="panel-content" style="padding: 1rem;">
+            <div
+                style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: var(--radius-sm); border: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h4 style="margin: 0; font-size: 0.9rem; color: var(--text-muted);">Leads for</h4>
+                    <span id="analyticsUserName" style="font-weight: 700; color: var(--text-main);"></span>
+                </div>
+                <div class="filter-pills" id="userAnalyticsTimeFilters"
+                    style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button class="time-filter-btn active" data-time="all">All Time</button>
+                    <button class="time-filter-btn" data-time="today">Today</button>
+                    <button class="time-filter-btn" data-time="week">This Week</button>
+                    <button class="time-filter-btn" data-time="month">This Month</button>
+                </div>
+                <div>
+                    <span style="font-size: 0.9rem; margin-right: 10px;">Total: <strong
+                            id="analyticsTotalLeads">0</strong></span>
+                </div>
+            </div>
+
+            <div class="data-table-wrapper">
+                <table class="data-table" style="font-size: 0.85rem;">
+                    <thead>
+                        <tr>
+                            <th>Lead Name</th>
+                            <th>Contact</th>
+                            <th>Type</th>
+                            <th>Location/Price</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userAnalyticsBody">
+                        <!-- Dynamic Data -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Property Import Panel (Excel) -->
+    <div id="excelUploadPanel" class="side-panel" style="transition: width 0.3s ease;">
+        <div class="panel-header">
+            <span><i class="fas fa-file-excel" style="color: #27ae60; margin-right: 8px;"></i> Bulk Property Import</span>
+            <button class="close-btn" id="closeExcelUploadBtn">&times;</button>
+        </div>
+        <div class="panel-content" style="padding: 1.5rem;">
+            <form id="excelUploadForm" onsubmit="event.preventDefault();">
+                <label for="importListingType" style="font-weight: 600; color: var(--text-main); display: block; margin-bottom: 0.5rem;">Listing Type</label>
+                <select id="importListingType" required style="margin-bottom: 1.5rem; width: 100%; padding: 0.8rem; background: var(--input-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); color: var(--text-main);">
+                    <option value="housing">Residential (Housing)</option>
+                    <option value="commercial">Commercial</option>
+                </select>
+
+                <label style="font-weight: 600; color: var(--text-main); display: block; margin-bottom: 0.5rem;">Excel Document File</label>
+                <div id="excelDropZone" style="border: 2px dashed var(--accent); border-radius: var(--radius-md); padding: 2.5rem 1rem; text-align: center; cursor: pointer; background: var(--input-bg); transition: all 0.3s ease; margin-bottom: 1.5rem;">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--accent); margin-bottom: 0.8rem; transition: transform 0.3s ease;"></i>
+                    <p style="font-weight: 600; font-size: 0.95rem; color: var(--text-main);">Drag & Drop Excel file here or click to browse</p>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem;">Supports .xlsx, .xls</p>
+                    <input type="file" id="excelFileInput" accept=".xlsx, .xls" style="display: none;">
+                </div>
+
+                <!-- Column Mapping Guide -->
+                <div id="excelColumnsGuide" style="background: rgba(201, 168, 108, 0.1); border: 1px solid var(--glass-border); padding: 1.2rem; border-radius: var(--radius-md); font-size: 0.85rem; color: var(--text-main); margin-bottom: 1.5rem;">
+                    <strong style="display: block; margin-bottom: 0.6rem; color: var(--accent-dark);"><i class="fas fa-info-circle"></i> Excel Structure Guide:</strong>
+                    <p style="margin-bottom: 0.4rem; color: var(--text-muted);">Intelligently mapping these column names from your sheet:</p>
+                    <div style="font-family: monospace; background: var(--primary); padding: 0.5rem; border-radius: var(--radius-sm); border: 1px solid var(--glass-border); word-break: break-all;" id="requiredColumnsList">
+                        Project Name, Builder name, Location, Area, Flat type(bhk), Carpet area, Price, Contact No.
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.6rem; line-height: 1.4;">
+                        * <strong>Builder Validation:</strong> The 'Contact No.' column must contain a mobile number registered to an existing builder in the system.
+                    </p>
+                </div>
+
+                <!-- Preview Area -->
+                <div id="excelPreviewSection" style="display: none; margin-top: 1.5rem;">
+                    <h4 style="font-family: var(--font-heading); margin-bottom: 0.8rem; font-size: 1.2rem; color: var(--text-main); display: flex; justify-content: space-between; align-items: center;">
+                        <span>Parsed Sheet Preview (<span id="parsedRowsCount">0</span> rows)</span>
+                    </h4>
+                    <div style="max-height: 250px; overflow-y: auto; border: 1px solid var(--glass-border); border-radius: var(--radius-md); background: var(--input-bg); margin-bottom: 1.5rem; box-shadow: inset 0 2px 8px rgba(0,0,0,0.02);">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left;" id="excelPreviewTable">
+                            <thead>
+                                <tr style="background: var(--primary-light); border-bottom: 1px solid var(--glass-border); position: sticky; top: 0; z-index: 1;">
+                                    <th style="padding: 0.75rem 1rem; color: var(--text-muted); font-weight: 600;">Row</th>
+                                    <th style="padding: 0.75rem 1rem; color: var(--text-muted); font-weight: 600;">Project</th>
+                                    <th style="padding: 0.75rem 1rem; color: var(--text-muted); font-weight: 600;">Contact</th>
+                                    <th style="padding: 0.75rem 1rem; color: var(--text-muted); font-weight: 600;">Price</th>
+                                </tr>
+                            </thead>
+                            <tbody id="excelPreviewBody">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                        <button type="button" id="confirmImportBtn" class="btn" style="flex: 1;"><i class="fas fa-check"></i> Import Listings</button>
+                        <button type="button" id="clearExcelBtn" class="btn btn-secondary" style="flex: 1;"><i class="fas fa-trash"></i> Clear</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay"></div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo">
+                    <img src="img/DSA.png" alt="Logo">
+                    <span
+                        style="font-size: 1.5rem; font-weight: 700; font-family: var(--font-heading); margin-left:10px; vertical-align: middle;">DSA
+                        BUILDER</span>
+                </div>
+                <p style="margin-top: 1rem; color: var(--text-muted); line-height: 1.6;">
+                    Your trusted partner in finding the perfect property. We combine years of experience with modern
+                    technology.
+                </p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+                    <li><a href="#home" style="color: var(--text-muted); text-decoration: none;">Home</a></li>
+                    <li><a href="commercialFlats.html"
+                            style="color: var(--text-muted); text-decoration: none;">Commercial</a>
+                    </li>
+                    <li><a href="housingFlats.html" style="color: var(--text-muted); text-decoration: none;">Residential</a>
+                    </li>
+                    <li><a href="https://www.dsaenterprises.online/" target="_blank" style="color: var(--text-muted); text-decoration: none;"><i class="fas fa-external-link-alt" style="font-size: 0.8rem; margin-right: 4px;"></i>DSA Enterprises</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <ul
+                    style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; color: var(--text-muted);">
+                    <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                        <i class="fas fa-map-marker-alt" style="width: 20px; margin-top: 4px;"></i> 
+                        <span>Pokhran Road No.1, Eastern Express Highway, Thane West, Maharashtra 400606</span>
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-envelope" style="width: 20px;"></i>
+                        <span>
+                            <a href="mailto:dsaunderconstruction@gmail.com"
+                                style="text-decoration: none; color: inherit;">dsaunderconstruction@gmail.com</a>
+                        </span>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                        <i class="fas fa-phone" style="width: 20px; margin-top: 4px;"></i>
+                        <span>
+                            <a href="tel:+918433731810" style="text-decoration: none; color: inherit;">+91 8433731810</a><br>
+                            <a href="tel:+919137900608" style="text-decoration: none; color: inherit;">+91 9137900608</a>
+                        </span>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                        <i class="fas fa-clock" style="width: 20px; margin-top: 4px;"></i>
+                        <span>
+                            9:00AM to 7:00PM<br>
+                            <span style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-top: 2px;">(Sales and support responses are prioritized during business hours)</span>
+                        </span>
+                    </li>
+                </ul>
+                <div class="social-links" style="margin-top: 1.5rem;">
+                    <a href="https://wa.link/qykos7" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.facebook.com/share/14R1w7XsyMb/" class="social-link"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/dsa.builder" class="social-link"><i
+                            class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 DSA BUILDER. All rights reserved.
+        </div>
+    </footer>
+
+    <script type="module">
+        import { API_BASE_URL } from './config.js';
+        import { RAZORPAY_KEY_ID } from './razorpayConfig.js';
+
+        // Make it available globally for other scripts if needed (though we use it inside module)
+        window.API_BASE_URL = API_BASE_URL;
+
+        document.getElementById("subscriptionPlanForm")
+            .addEventListener("submit", async function (e) {
+
+                e.preventDefault(); // stop normal form submit
+
+                const builderId = document.getElementById("subscriptionPlanUserId").value;
+                const plan = document.getElementById("subscriptionPlanSelect").value;
+                const submitBtn = this.querySelector('button[type="submit"]');
+
+                if (!plan) {
+                    showCustomPopup("Please select a plan.", "Error");
+                    return;
+                }
+
+                if (plan === "free") {
+                    // Manual update for free plan
+                    try {
+                        submitBtn.disabled = true;
+                        submitBtn.innerText = "Updating...";
+                        
+                        const res = await fetch(`${API_BASE_URL}/api/subscription/${builderId}/subscriptions`, {
+                            method: "PUT",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Authorization": `Bearer ${localStorage.getItem("token")}`
+                            },
+                            body: JSON.stringify({ plan })
+                        });
+
+                        if (res.ok) {
+                            showCustomPopup("✅ Subscription updated to Free successfully!", "Success", () => {
+                                closeSubscriptionPlanModal();
+                                fetchUsers();
+                            });
+                        } else {
+                            const err = await res.json();
+                            throw new Error(err.message || "Failed to update subscription");
+                        }
+                    } catch (error) {
+                        showCustomPopup("Error: " + error.message, "Error");
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.innerText = "Update Subscription";
+                    }
+                    return;
+                }
+
+                try {
+                    submitBtn.disabled = true;
+                    submitBtn.innerText = "Processing...";
+
+                    // 1️⃣ Call backend to create Razorpay order
+                    const response = await fetch(`${API_BASE_URL}/api/subscription/create-subscription-order`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${localStorage.getItem("token")}`
+                        },
+                        body: JSON.stringify({
+                            builderId,
+                            plan
+                        })
+                    });
+
+                    const order = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(order.message || "Failed to create subscription order");
+                    }
+
+                    // 2️⃣ Configure Razorpay popup
+                    if (typeof Razorpay === 'undefined') {
+                        throw new Error("Razorpay script not loaded. Check your internet connection or console.");
+                    }
+
+                    console.log("[DEBUG] Creating Razorpay options with Key ID:", RAZORPAY_KEY_ID);
+                    const options = {
+                        key: RAZORPAY_KEY_ID,
+                        amount: order.amount,
+                        currency: "INR",
+                        name: "DSA BUILDER",
+                        description: plan.toUpperCase() + " Subscription",
+                        order_id: order.id,
+
+                        handler: async function (paymentResponse) {
+
+                            // 3️⃣ Verify payment on backend
+                            try {
+                                const verifyRes = await fetch(`${API_BASE_URL}/api/subscription/verifyPayment`, {
+                                    method: "POST",
+                                    headers: {
+                                        "Content-Type": "application/json",
+                                        "Authorization": `Bearer ${localStorage.getItem("token")}`
+                                    },
+                                    body: JSON.stringify({
+                                        razorpay_order_id: paymentResponse.razorpay_order_id,
+                                        razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                                        razorpay_signature: paymentResponse.razorpay_signature,
+                                        builderId,
+                                        plan
+                                    })
+                                });
+
+                                const result = await verifyRes.json();
+                                if (!verifyRes.ok) throw new Error(result.message || "Payment verification failed");
+
+                                alert(result.message);
+
+                                // Close modal
+                                document.getElementById("closeSubscriptionPlanBtn").click();
+
+                                // Refresh user list if the function exists
+                                if (typeof fetchUsers === 'function') {
+                                    fetchUsers();
+                                }
+                            } catch (verifyError) {
+                                console.error(verifyError);
+                                alert("Payment verification failed: " + verifyError.message);
+                            }
+                        },
+                        modal: {
+                            ondismiss: function () {
+                                submitBtn.disabled = false;
+                                submitBtn.innerText = "Update Plan";
+                            }
+                        },
+                        theme: {
+                            color: "#8B5CF6"
+                        }
+                    };
+
+                    const rzp = new Razorpay(options);
+                    rzp.open();
+
+                } catch (error) {
+                    console.error(error);
+                    alert("Error: " + error.message);
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "Update Plan";
+                }
+            });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Initial State & Data ---
+
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            // --- DOM Elements ---
+            const usersTable = document.getElementById('usersTable');
+            const usersBody = document.getElementById('usersBody');
+            const overlay = document.getElementById('overlay');
+
+            // Panels
+            const profilePanel = document.getElementById('profilePanel');
+            const addUserModal = document.getElementById('addUserModal');
+            const addBuilderModal = document.getElementById('addBuilderModal');
+            const editUserModal = document.getElementById('editUserModal');
+            const userAnalyticsPanel = document.getElementById('userAnalyticsPanel');
+
+            // Triggers & Close Buttons
+            const profileIcon = document.getElementById('profileIcon');
+            const closeProfileBtn = document.getElementById('closeProfileBtn');
+            const addUserBtn = document.getElementById('addUserBtn');
+            const addBuilderBtn = document.getElementById('addBuilderBtn');
+            const closeAddUserBtn = document.getElementById('closeAddUserBtn');
+            const closeAddBuilderBtn = document.getElementById('closeAddBuilderBtn');
+            const closeEditUserBtn = document.getElementById('closeEditUserBtn');
+            const closeUserAnalyticsBtn = document.getElementById('closeUserAnalyticsBtn');
+
+            // Forms
+            const addUserForm = document.getElementById('addUserForm');
+            const addBuilderForm = document.getElementById('addBuilderForm');
+            const editUserForm = document.getElementById('editUserForm');
+            const statusDropdown = document.getElementById('accountStatusFilter');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            const userData = JSON.parse(localStorage.getItem("admin"));
+            let allUsersData = [];
+            let currentDisplayData = [];
+            let allAnalyticsData = [];
+
+            // API Base for Builder Management - Robust fallback
+            const getApiBase = () => {
+                return `${window.API_BASE_URL || 'https://project2-mj7h.onrender.com'}/api/builder`;
+            };
+            const getUsersApi = () => {
+                return `${window.API_BASE_URL || 'https://project2-mj7h.onrender.com'}/api/users`;
+            };
+
+            console.log("Admin Dashboard Script Loaded");
+
+            // --- Profile Panel Logic ---
+            if (profileIcon) {
+                profileIcon.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    profilePanel.classList.add('open');
+                    overlay.classList.add('show');
+                });
+            }
+
+            if (closeProfileBtn) {
+                closeProfileBtn.addEventListener('click', () => {
+                    profilePanel.classList.remove('open');
+                    overlay.classList.remove('show');
+                });
+            }
+
+            // --- Logout Logic ---
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    localStorage.removeItem('admin');
+                    localStorage.removeItem('token');
+                    window.location.href = 'index.html';
+                });
+            }
+
+            // --- Custom Popup ---
+            function showCustomPopup(message, isConfirm = false, callback = null) {
+                const popupOverlay = document.getElementById('custom-popup-overlay');
+                const popupMessage = document.getElementById('popup-message');
+                const popupOkBtn = document.getElementById('popup-ok-btn');
+                const popupCloseBtn = document.getElementById('popup-close-btn');
+
+                popupMessage.innerHTML = message;
+
+                if (isConfirm) {
+                    popupOkBtn.textContent = "Yes";
+                    popupOkBtn.className = "btn btn-success"; // Use simplified classes
+                    popupCloseBtn.style.display = 'inline-block';
+                    popupCloseBtn.textContent = "No";
+                } else {
+                    popupOkBtn.textContent = "OK";
+                    popupOkBtn.className = "btn";
+                    popupCloseBtn.style.display = 'none';
+                }
+
+                popupOkBtn.onclick = () => {
+                    hideCustomPopup();
+                    if (callback) callback(true);
+                };
+
+                popupCloseBtn.onclick = () => {
+                    hideCustomPopup();
+                    if (callback) callback(false);
+                };
+
+                popupOverlay.classList.remove('popup-hidden');
+                popupOverlay.classList.add('popup-visible');
+            }
+
+            function hideCustomPopup() {
+                const overlay = document.getElementById('custom-popup-overlay');
+                overlay.classList.remove('popup-visible');
+                overlay.classList.add('popup-hidden');
+                
+                // Reset message styles to default
+                const popupMessage = document.getElementById('popup-message');
+                if (popupMessage) {
+                    popupMessage.style.textAlign = 'center';
+                }
+            }
+
+            // --- Populate Profile ---
+            if (userData) {
+                if (document.getElementById("profileName")) document.getElementById("profileName").value = userData.fullName || "";
+                if (document.getElementById("profileMobile")) document.getElementById("profileMobile").value = userData.mobileNumber || "";
+            }
+
+
+
+            if (addBuilderBtn) {
+                addBuilderBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (addBuilderModal) {
+                        addBuilderModal.classList.add('open');
+                        overlay.classList.add('show');
+                    }
+                });
+            }
+
+            // --- Add City Button Logic ---
+            const addCityBtn = document.getElementById('addCityBtn');
+            const addCityModal = document.getElementById('addCityModal');
+            const closeAddCityBtn = document.getElementById('closeAddCityBtn');
+            const addCityForm = document.getElementById('addCityForm');
+
+            if (addCityBtn) {
+                addCityBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (addCityModal) {
+                        addCityModal.classList.add('open');
+                        overlay.classList.add('show');
+                        loadExistingCities();
+                    }
+                });
+            }
+
+            if (closeAddCityBtn) {
+                closeAddCityBtn.addEventListener('click', () => {
+                    if (addCityModal) addCityModal.classList.remove('open');
+                    overlay.classList.remove('show');
+                    if (addCityForm) addCityForm.reset();
+                });
+            }
+
+            // Function to fetch and display existing cities
+            async function loadExistingCities() {
+                const existingCitiesList = document.getElementById('existingCitiesList');
+                if (!existingCitiesList) return;
+
+                existingCitiesList.innerHTML = '<p style="color: var(--text-muted); font-size: 0.9rem;">Loading cities...</p>';
+
+                try {
+                    const token = localStorage.getItem("token");
+                    const res = await fetch(`${window.API_BASE_URL || 'https://project2-mj7h.onrender.com'}/api/properties/locations`, {
+                        headers: { 'authorization': `Bearer ${token}` }
+                    });
+                    const data = await res.json();
+
+                    if (data.success && data.locations) {
+                        if (data.locations.length === 0) {
+                            existingCitiesList.innerHTML = '<p style="color: var(--text-muted); font-size: 0.9rem;">No cities added yet.</p>';
+                            return;
+                        }
+
+                        existingCitiesList.innerHTML = data.locations.map(city => `
+                            <div class="city-item">
+                                <span style="color: var(--text-main); font-weight: 500;">${city}</span>
+                                <button class="delete-city-btn" data-name="${city}" title="Delete City">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </div>
+                        `).join('');
+
+                        // Attach event listeners to delete buttons
+                        const deleteButtons = existingCitiesList.querySelectorAll('.delete-city-btn');
+                        deleteButtons.forEach(btn => {
+                            btn.addEventListener('click', async (e) => {
+                                e.preventDefault();
+                                const cityName = btn.getAttribute('data-name');
+                                if (confirm(`Are you sure you want to delete "${cityName}"?`)) {
+                                    await deleteCity(cityName);
+                                }
+                            });
+                        });
+                    } else {
+                        existingCitiesList.innerHTML = '<p style="color: var(--danger); font-size: 0.9rem;">Failed to load cities.</p>';
+                    }
+                } catch (error) {
+                    console.error("Error loading cities:", error);
+                    existingCitiesList.innerHTML = '<p style="color: var(--danger); font-size: 0.9rem;">Error loading cities.</p>';
+                }
+            }
+
+            // Function to delete a city from collection
+            async function deleteCity(cityName) {
+                const token = localStorage.getItem("token");
+                try {
+                    const res = await fetch(`${window.API_BASE_URL || 'https://project2-mj7h.onrender.com'}/api/properties/delete-city/${encodeURIComponent(cityName)}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'authorization': `Bearer ${token}`
+                        }
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.message || "Failed to delete city");
+
+                    showCustomPopup("✅ City deleted successfully!");
+                    await loadExistingCities();
+                } catch (error) {
+                    showCustomPopup("❌ " + error.message);
+                }
+            }
+
+            if (addCityForm) {
+                addCityForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const cityName = document.getElementById('newCityName').value;
+                    const token = localStorage.getItem("token");
+
+                    try {
+                        const response = await fetch(`${window.API_BASE_URL || 'https://project2-mj7h.onrender.com'}/api/properties/add-city`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'authorization': `Bearer ${token}`
+                            },
+                            body: JSON.stringify({ name: cityName })
+                        });
+
+                        const result = await response.json();
+                        if (!response.ok) throw new Error(result.message || "Failed to add city");
+
+                        showCustomPopup("✅ City added successfully!");
+                        addCityModal.classList.remove('open');
+                        overlay.classList.remove('show');
+                        addCityForm.reset();
+
+                    } catch (error) {
+                        showCustomPopup("❌ " + error.message);
+                    }
+                });
+            }
+
+            // --- Registered Users Button Handler ---
+            const viewRegisteredUsersBtn = document.getElementById('viewRegisteredUsersBtn');
+            const registeredUsersCard = document.getElementById('registeredUsersCard');
+
+            if (viewRegisteredUsersBtn) {
+                console.log("Users Button found, attaching listener");
+                viewRegisteredUsersBtn.addEventListener('click', async (e) => {
+                    console.log("Users Button Clicked");
+                    e.preventDefault();
+                    // Toggle visibility
+                    if (registeredUsersCard.style.display === 'none') {
+                        registeredUsersCard.style.display = 'block';
+                        await fetchRegisteredUsers();
+                    } else {
+                        registeredUsersCard.style.display = 'none';
+                    }
+                });
+            } else {
+                console.error("Users Button not found");
+            }
+
+            // --- Fetch Registered Users from Users Collection ---
+            async function fetchRegisteredUsers() {
+                try {
+                    const token = localStorage.getItem("token");
+                    if (!token) {
+                        window.location.href = 'login.html';
+                        return;
+                    }
+
+                    console.log("Fetching registered users...");
+                    const response = await fetch(`${getUsersApi()}/all`, {
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${token}`
+                        }
+                    });
+
+                    if (!response.ok) throw new Error("Failed to fetch registered users");
+
+                    const users = await response.json();
+                    renderRegisteredUsersTable(users);
+
+                } catch (error) {
+                    console.error("Error fetching registered users:", error);
+                    showCustomPopup("Error loading registered users: " + error.message);
+                }
+            }
+
+            // --- Render Registered Users Table ---
+            function renderRegisteredUsersTable(users) {
+                const tbody = document.getElementById('registeredUsersBody');
+                if (!tbody) return;
+
+                tbody.innerHTML = '';
+
+                if (!users || users.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 20px;">No registered users found.</td></tr>`;
+                    return;
+                }
+
+                users.forEach((user) => {
+                    let formattedMobile = String(user.mobileNumber || "N/A");
+                    if (formattedMobile.startsWith('91')) formattedMobile = '+' + formattedMobile;
+                    else if (!formattedMobile.startsWith('+')) formattedMobile = '+91' + formattedMobile;
+
+                    const registrationDate = user.createdAt || user.registrationDate;
+                    const regDateText = registrationDate ? new Date(registrationDate).toLocaleDateString('en-GB') : "N/A";
+
+                    const subscriptionStatus = user.subscriptionStatus || user.subscriptionActive ? 'Active' : 'Inactive';
+                    const statusClass = subscriptionStatus === 'Active' ? 'status-active' : 'status-inactive';
+
+                    const expiryRaw = user.planExpiryDate || user.subscriptionExpiry || null;
+                    const expiryText = expiryRaw ? new Date(expiryRaw).toLocaleDateString('en-IN') : "N/A";
+
+                    const userType = user.type || user.userType || "User";
+
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td data-label="Name">${user.fullName || user.name || "N/A"}</td>
+                        <td data-label="Mobile Number">${formattedMobile}</td>
+                        <td data-label="Registration Date">${regDateText}</td>
+                        <td data-label="Subscription Status"><span class="${statusClass}">${subscriptionStatus}</span></td>
+                        <td data-label="Subscription Expiry">${expiryText}</td>
+                        <td data-label="Type">${userType}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+
+            // --- Export Registered Users to PDF ---
+            const exportRegisteredUsersBtn = document.getElementById('exportRegisteredUsersBtn');
+            if (exportRegisteredUsersBtn) {
+                exportRegisteredUsersBtn.addEventListener('click', async () => {
+                    try {
+                        const token = localStorage.getItem("token");
+                        const response = await fetch(`${getUsersApi()}/all`, {
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Authorization": `Bearer ${token}`
+                            }
+                        });
+
+                        if (!response.ok) throw new Error("Failed to fetch users");
+                        const users = await response.json();
+
+                        // Generate PDF using jsPDF
+                        const { jsPDF } = window.jspdf;
+                        const doc = new jsPDF();
+
+                        doc.setFontSize(18);
+                        doc.text('DSA BUILDER - Registered Users', 14, 22);
+                        doc.setFontSize(11);
+                        doc.text(`Generated on: ${new Date().toLocaleDateString('en-GB')}`, 14, 30);
+
+                        const tableData = users.map(user => [
+                            user.fullName || "N/A",
+                            user.mobileNumber || "N/A",
+                            user.createdAt ? new Date(user.createdAt).toLocaleDateString('en-GB') : "N/A",
+                            user.subscriptionActive ? 'Active' : 'Inactive',
+                            user.subscriptionExpiry ? new Date(user.subscriptionExpiry).toLocaleDateString('en-GB') : "N/A",
+                            user.type || "User"
+                        ]);
+
+                        doc.autoTable({
+                            head: [['Name', 'Mobile', 'Reg. Date', 'Status', 'Expiry', 'Type']],
+                            body: tableData,
+                            startY: 35,
+                            styles: { fontSize: 8 }
+                        });
+
+                        doc.save(`registered-users-${new Date().toISOString().split('T')[0]}.pdf`);
+                        showCustomPopup("✅ PDF exported successfully!");
+
+                    } catch (error) {
+                        console.error("Error exporting PDF:", error);
+                        showCustomPopup("❌ Error exporting PDF: " + error.message);
+                    }
+                });
+            }
+
+
+
+            if (closeAddBuilderBtn) {
+                closeAddBuilderBtn.addEventListener('click', () => {
+                    if (addBuilderModal) addBuilderModal.classList.remove('open');
+                    overlay.classList.remove('show');
+                    if (addBuilderForm) addBuilderForm.reset();
+                });
+            }
+
+
+
+            if (addBuilderForm) {
+                addBuilderForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const fullName = document.getElementById('newBuilderName').value;
+                    const mobileNumber = document.getElementById('newBuilderMobile').value;
+                    const email = document.getElementById('newBuilderEmail').value;
+                    const password = document.getElementById('newBuilderPassword').value;
+                    const plan = document.getElementById('newBuilderPlan').value;
+
+                    try {
+                        const response = await fetch(`${getApiBase()}/create`, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                                fullName,
+                                mobileNumber: "+91" + mobileNumber,
+                                email,
+                                password,
+                                plan
+                            })
+                        });
+
+                        const result = await response.json();
+                        if (!response.ok) throw new Error(result.message || result.msg || "Failed");
+
+                        showCustomPopup("✅ Builder registered successfully!");
+                        addBuilderModal.classList.remove('open');
+                        overlay.classList.remove('show');
+                        addBuilderForm.reset();
+                        fetchUsers();
+
+                    } catch (error) {
+                        showCustomPopup("❌ " + error.message);
+                    }
+                });
+            }
+
+            window.openEditUserModal = function (id, name, expiry) {
+                document.getElementById('editUserId').value = id;
+                document.getElementById('editUserNameDisplay').textContent = name;
+                document.getElementById('editUserPassword').value = '';
+
+                if (expiry && expiry !== "null" && expiry !== "undefined") {
+                    const d = new Date(expiry);
+                    const dateString = d.toISOString().split('T')[0];
+                    document.getElementById('editUserExpiry').value = dateString;
+                } else {
+                    document.getElementById('editUserExpiry').value = '';
+                }
+
+                editUserModal.classList.add('open');
+                overlay.classList.add('show');
+            };
+
+            // --- Open Subscription Plan Modal ---
+            window.openSubscriptionPlanModal = async function (id, name, currentPlan = "free") {
+                document.getElementById('subscriptionPlanUserId').value = id;
+                document.getElementById('subscriptionPlanUserName').textContent = name;
+
+                const planSelect = document.getElementById('subscriptionPlanSelect');
+                planSelect.innerHTML = '<option value="">Loading plans...</option>';
+
+                try {
+                    // Fetch available plans from DB
+                    const response = await fetch(`${window.API_BASE_URL || 'https://project2-mj7h.onrender.com'}/api/plans`);
+                    if (!response.ok) throw new Error("Failed to fetch plans");
+
+                    const plans = await response.json();
+
+                    planSelect.innerHTML = '<option value="">-- Choose a Plan --</option>';
+
+                    plans.forEach(p => {
+                        const option = document.createElement('option');
+                        option.value = p.plan;
+                        const isCurrentPlan = p.plan === currentPlan;
+                        const planLabel = `${p.plan.charAt(0).toUpperCase() + p.plan.slice(1)} Plan (${p.price === 0 ? 'Free' : '₹' + p.price})`;
+                        option.textContent = isCurrentPlan ? `✓ ${planLabel} (Current)` : planLabel;
+                        option.selected = isCurrentPlan;
+                        planSelect.appendChild(option);
+                    });
+                } catch (error) {
+                    console.error("Error fetching plans:", error);
+                    planSelect.innerHTML = '<option value="">Error loading plans</option>';
+                    showCustomPopup("❌ Error loading subscription plans");
+                }
+
+
+                const subscriptionPlanModal = document.getElementById('subscriptionPlanModal');
+                subscriptionPlanModal.classList.add('open');
+                overlay.classList.add('show');
+            };
+
+            if (closeEditUserBtn) {
+                closeEditUserBtn.addEventListener('click', () => {
+                    editUserModal.classList.remove('open');
+                    overlay.classList.remove('show');
+                });
+            }
+
+            // --- Close Subscription Plan Modal ---
+            const closeSubscriptionPlanBtn = document.getElementById('closeSubscriptionPlanBtn');
+            if (closeSubscriptionPlanBtn) {
+                closeSubscriptionPlanBtn.addEventListener('click', () => {
+                    const subscriptionPlanModal = document.getElementById('subscriptionPlanModal');
+                    subscriptionPlanModal.classList.remove('open');
+                    overlay.classList.remove('show');
+                });
+            }
+            /*
+                    // --- Handle Subscription Plan Form Submission ---
+                        const subscriptionPlanForm = document.getElementById('subscriptionPlanForm');
+                        if (subscriptionPlanForm) {
+                            subscriptionPlanForm.addEventListener('submit', async (e) => {
+                                e.preventDefault();
+            
+                                const userId = document.getElementById('subscriptionPlanUserId').value;
+                                const plan = document.getElementById('subscriptionPlanSelect').value;
+                                const builderId = document.getElementById("subscriptionPlanUserId").value;
+            
+                                // Validation
+                                if (!plan) {
+                                    showCustomPopup("❌ Please select a plan");
+                                    return;
+                                }
+            
+                                try {
+                                    const token = localStorage.getItem("token");
+                                    const subscriptionPlanModal = document.getElementById('subscriptionPlanModal');
+            
+                                    const response = await fetch(`https://project2-mj7h.onrender.com/api/subscription/${userId}/subscriptions`, {
+                                        method: "PUT",
+                                        headers: {
+                                            "Content-Type": "application/json",
+                                            "Authorization": `Bearer ${token}`
+                                        },
+                                        body: JSON.stringify({
+                                            builderId,
+                                            plan
+                                        })
+                                    });
+            
+                                    const result = await response.json();
+            
+                                    if (!response.ok) {
+                                        throw new Error(result.message || result.msg || "Failed to update subscription plan");
+                                    }
+                                    if (response.ok) {
+                                    showCustomPopup("✅ Subscription plan updated successfully!");
+                                    }
+                                    subscriptionPlanModal.classList.remove('open');
+                                    overlay.classList.remove('show');
+                                    subscriptionPlanForm.reset();
+                                    fetchUsers(); // Refresh the builder list
+            
+                                } catch (error) {
+                                    console.error("Error updating subscription plan:", error);
+                                    showCustomPopup("❌ Error: " + error.message);
+                                }
+                            });
+                        }  */
+
+            if (editUserForm) {
+                editUserForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const userId = document.getElementById('editUserId').value;
+                    const password = document.getElementById('editUserPassword').value;
+                    const subscriptionExpiry = document.getElementById('editUserExpiry').value;
+
+                    try {
+                        const token = localStorage.getItem("token");
+                        const response = await fetch(`${getApiBase()}/update/${userId}`, {
+                            method: "PUT",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Authorization": `Bearer ${token}`
+                            },
+                            body: JSON.stringify({ password, subscriptionExpiry })
+                        });
+
+                        const result = await response.json();
+                        if (!response.ok) throw new Error(result.message || "Failed");
+
+                        showCustomPopup("✅ " + result.message);
+                        editUserModal.classList.remove('open');
+                        overlay.classList.remove('show');
+                        fetchUsers();
+
+                    } catch (error) {
+                        showCustomPopup("❌ " + error.message);
+                    }
+                });
+            }
+
+            window.deleteUser = async function (id) {
+                showCustomPopup("Are you sure you want to delete this user?", true, async (confirmed) => {
+                    if (confirmed) {
+                        try {
+                            const token = localStorage.getItem("token");
+                            const response = await fetch(`${getApiBase()}/delete/${id}`, {
+                                method: 'DELETE',
+                                headers: { "Authorization": `Bearer ${token}` }
+                            });
+
+                            const result = await response.json();
+                            if (!response.ok) throw new Error(result.message || "Failed to delete");
+
+                            showCustomPopup("✅ User deleted successfully");
+                            fetchUsers();
+
+                        } catch (error) {
+                            showCustomPopup("❌ " + error.message);
+                        }
+                    }
+                });
+            };
+
+            // --- Pagination ---
+            const ROWS_PER_PAGE = 10;
+            let currentUsersPage = 1;
+            let currentAnalyticsPage = 1;
+
+            async function fetchUsers() {
+                try {
+                    const token = localStorage.getItem("token");
+                    if (!token) {
+                        window.location.href = 'login.html';
+                        return;
+                    }
+
+                    console.log("Fetching builders/users list...");
+                    const response = await fetch(`${getApiBase()}/all`, {
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${token}`
+                        }
+                    });
+
+                    if (!response.ok) throw new Error("Failed to fetch users");
+
+                    allUsersData = await response.json();
+                    console.log(`Fetched ${allUsersData.length} records`);
+
+                    currentDisplayData = allUsersData;
+                    currentUsersPage = 1;
+                    renderTable(currentDisplayData, currentUsersPage);
+                    updatePaginationControls('users', currentDisplayData.length, currentUsersPage);
+
+                } catch (error) {
+                    console.error("Error fetching users:", error);
+                    if (error.message.includes("Failed")) return;
+                    showCustomPopup("Error loading user list: " + error.message);
+                }
+            }
+
+            function renderTable(data, page = 1) {
+                usersBody.innerHTML = '';
+                if (data.length === 0) {
+                    usersBody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 20px;">No users found.</td></tr>`;
+                    return;
+                }
+
+                const start = (page - 1) * ROWS_PER_PAGE;
+                const end = start + ROWS_PER_PAGE;
+                const paginatedItems = data.slice(start, end);
+
+                paginatedItems.forEach((user) => {
+                    const statusText = user.subscriptionStatus ? user.subscriptionStatus : "Unknown";
+                    const statusClass = `status-${user.subscriptionStatus ? user.subscriptionStatus.toLowerCase() : 'unknown'}`;
+                    let formattedMobile = String(user.mobileNumber || "N/A");
+                    if (formattedMobile.startsWith('91')) formattedMobile = '+' + formattedMobile;
+                    else if (!formattedMobile.startsWith('+')) formattedMobile = '+91' + formattedMobile;
+
+                    const expiryRaw = user.planExpiryDate || user.subscriptionExpiry || null;
+                    const expiryText = expiryRaw ? new Date(expiryRaw).toLocaleDateString('en-IN') : "N/A";
+
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td data-label="Name">${user.fullName || "N/A"}</td>
+                        <td data-label="Contact">${formattedMobile}</td>
+                        <td data-label="Email">${user.email || "N/A"}</td>
+                        <td data-label="Date Joined">${user.registrationDate ? new Date(user.registrationDate).toLocaleDateString('en-IN') : "N/A"}</td>
+                        <td data-label="User Type">${user.type || "N/A"}</td>
+                        <td data-label="Plan Expiry">${expiryText}</td>
+                        <td data-label="Status"><span class="${statusClass}">${statusText}</span></td>
+                        <td data-label="Actions"> 
+                            <button class="btn btn-sm" onclick="openEditUserModal('${user._id}', '${user.fullName || "N/A"}', '${expiryRaw}')" title="Edit User" style="margin-right: 5px;">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm" onclick="openSubscriptionPlanModal('${user._id}', '${user.fullName || "N/A"}', '${user.subscription?.planName || user.subscriptionStatus || "free"}')" title="Edit Subscription Plan" style="margin-right: 5px; background: #8b5cf6;">
+                                <i class="fas fa-calendar-check"></i>
+                            </button>
+                            <button class="btn btn-sm" onclick="openUserAnalytics('${user._id}', '${user.fullName || "N/A"}')" title="View Leads" style="margin-right: 5px;">
+                                <i class="fas fa-chart-line"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteUser('${user._id}')" title="Delete User">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    `;
+                    usersBody.appendChild(row);
+                });
+            }
+
+            async function fetchAnalytics() {
+                try {
+                    const token = localStorage.getItem("token");
+                    if (!token) return;
+
+                    const response = await fetch(`${API_BASE_URL}/api/analytics/all-clicks`, {
+                        headers: { 'authorization': `Bearer ${token}` }
+                    });
+
+                    if (!response.ok) {
+                        console.error("fetchAnalytics HTTP error:", response.status, await response.text());
+                        return;
+                    }
+
+                    const data = await response.json();
+                    // Backend returns: { status: "success", data: { totalClicks, clicksByType, recentClicks } }
+                    allAnalyticsData = (data.data && data.data.recentClicks) || data.recentClicks || [];
+                    currentAnalyticsPage = 1;
+                    applyTimeFilter(); // apply currently active filter instead of rendering directly
+
+                } catch (error) {
+                    console.error("Error fetching analytics:", error);
+                }
+            }
+
+            // --- Time Filter Logic ---
+            function getFilteredAnalyticsData(filter) {
+                if (!filter || filter === 'all') return allAnalyticsData;
+
+                const now = new Date();
+                let cutoff;
+
+                if (filter === 'today') {
+                    cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate()); // midnight today
+                } else if (filter === 'week') {
+                    cutoff = new Date(now);
+                    cutoff.setDate(now.getDate() - 7);
+                } else if (filter === 'month') {
+                    cutoff = new Date(now);
+                    cutoff.setMonth(now.getMonth() - 1);
+                }
+
+                return allAnalyticsData.filter(click => new Date(click.clickedAt) >= cutoff);
+            }
+
+            function applyTimeFilter() {
+                const activeBtn = document.querySelector('.time-filter-btn.active');
+                const filter = activeBtn ? activeBtn.dataset.filter : 'all';
+                const filtered = getFilteredAnalyticsData(filter);
+                currentAnalyticsPage = 1;
+                renderAnalyticsTable(filtered, 1);
+                updatePaginationControls('analytics', filtered.length, 1);
+            }
+
+            // Attach filter button click events
+            document.getElementById('timeFilterGroup').addEventListener('click', function (e) {
+                const btn = e.target.closest('.time-filter-btn');
+                if (!btn) return;
+                // Update active state
+                document.querySelectorAll('.time-filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                applyTimeFilter();
+            });
+
+            function renderAnalyticsTable(data, page = 1) {
+                const clicksBody = document.getElementById('clicksBody');
+                if (!clicksBody) return;
+                clicksBody.innerHTML = '';
+
+                if (!data || data.length === 0) {
+                    clicksBody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No recent activity found.</td></tr>';
+                    return;
+                }
+
+                const start = (page - 1) * ROWS_PER_PAGE;
+                const end = start + ROWS_PER_PAGE;
+                const paginatedItems = data.slice(start, end);
+
+                paginatedItems.forEach(click => {
+                    const row = clicksBody.insertRow();
+                    const userName = click.userId ? click.userId.fullName : (click.userName || 'Unknown');
+                    const userContact = click.userId ? click.userId.mobileNumber : 'N/A';
+
+                    row.innerHTML = `
+                        <td data-label="User Name">${userName}</td>
+                        <td data-label="Contact">${userContact}</td>
+                        <td data-label="Type">${click.propertyType ? click.propertyType.toUpperCase() : 'N/A'}</td>
+                        <td data-label="Owner Contact">${click.ownerContact || 'N/A'}</td>
+                        <td data-label="Time">${new Date(click.clickedAt).toLocaleString()}</td>
+                    `;
+                });
+            }
+
+
+
+            if (closeUserAnalyticsBtn) {
+                closeUserAnalyticsBtn.addEventListener('click', () => {
+                    userAnalyticsPanel.classList.remove('open');
+                    overlay.classList.remove('show');
+                });
+            }
+
+            function updatePaginationControls(type, totalItems, currentPage) {
+                const totalPages = Math.ceil(totalItems / ROWS_PER_PAGE) || 1;
+                const suffix = type === 'users' ? 'Users' : 'Analytics';
+                const container = document.getElementById(type + 'Pagination');
+                const prev = document.getElementById('prev' + suffix + 'Btn');
+                const next = document.getElementById('next' + suffix + 'Btn');
+                const info = document.getElementById(type + 'PageInfo');
+
+                if (totalPages > 1) {
+                    // container.style.display = 'flex'; // Already flex in CSS or inline
+                    info.textContent = `Page ${currentPage} of ${totalPages}`;
+                    prev.disabled = currentPage === 1;
+                    next.disabled = currentPage === totalPages;
+                } else {
+                    // container.style.display = 'none'; // Optional: hide if single page
+                    // keeping visible usually looks better for layout stability
+                    prev.disabled = true;
+                    next.disabled = true;
+                    info.textContent = "Page 1 of 1";
+                }
+            }
+
+            // Pagination Listeners
+            document.getElementById('prevUsersBtn').addEventListener('click', () => {
+                if (currentUsersPage > 1) {
+                    currentUsersPage--;
+                    renderTable(currentDisplayData, currentUsersPage);
+                    updatePaginationControls('users', currentDisplayData.length, currentUsersPage);
+                }
+            });
+            document.getElementById('nextUsersBtn').addEventListener('click', () => {
+                const totalPages = Math.ceil(currentDisplayData.length / ROWS_PER_PAGE);
+                if (currentUsersPage < totalPages) {
+                    currentUsersPage++;
+                    renderTable(currentDisplayData, currentUsersPage);
+                    updatePaginationControls('users', currentDisplayData.length, currentUsersPage);
+                }
+            });
+
+            document.getElementById('prevAnalyticsBtn').addEventListener('click', () => {
+                if (currentAnalyticsPage > 1) {
+                    currentAnalyticsPage--;
+                    renderAnalyticsTable(allAnalyticsData, currentAnalyticsPage);
+                    updatePaginationControls('analytics', allAnalyticsData.length, currentAnalyticsPage);
+                }
+            });
+            document.getElementById('nextAnalyticsBtn').addEventListener('click', () => {
+                const totalPages = Math.ceil(allAnalyticsData.length / ROWS_PER_PAGE);
+                if (currentAnalyticsPage < totalPages) {
+                    currentAnalyticsPage++;
+                    renderAnalyticsTable(allAnalyticsData, currentAnalyticsPage);
+                    updatePaginationControls('analytics', allAnalyticsData.length, currentAnalyticsPage);
+                }
+            });
+
+            // Initial Load
+            fetchAnalytics();
+            fetchUsers();
+
+            // Re-bind overlay click to close panels
+            overlay.addEventListener('click', () => {
+                const openPanels = document.querySelectorAll('.side-panel.open');
+                openPanels.forEach(p => p.classList.remove('open'));
+                overlay.classList.remove('show');
+            });
+
+            // Custom Dropdown logic if needed (simple version)
+            const dropdowns = document.querySelectorAll('.dropdown');
+            dropdowns.forEach(dropdown => {
+                const btn = dropdown.querySelector('.dropdown-btn');
+                const content = dropdown.querySelector('.dropdown-content');
+
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    dropdown.classList.toggle('active');
+                });
+
+                const options = dropdown.querySelectorAll('.dropdown-option');
+                options.forEach(opt => {
+                    opt.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        // Handle selection... here specifically for status filter
+                        if (dropdown.id === 'accountStatusFilter') {
+                            const val = opt.getAttribute('data-value');
+                            btn.querySelector('span').textContent = opt.textContent;
+                            dropdown.classList.remove('active');
+                            // Filter logic
+                            if (val === "") {
+                                currentDisplayData = allUsersData;
+                            } else {
+                                currentDisplayData = allUsersData.filter(u => u.subscriptionStatus && u.subscriptionStatus.toLowerCase() === val);
+                            }
+                            currentUsersPage = 1;
+                            renderTable(currentDisplayData, currentUsersPage);
+                            updatePaginationControls('users', currentDisplayData.length, currentUsersPage);
+                        }
+                    });
+                });
+            });
+
+            // Close dropdowns on outside click
+            document.addEventListener('click', () => {
+                dropdowns.forEach(d => d.classList.remove('active'));
+            });
+
+            // ===== Interest Analytics Functions =====
+            // Variables userAnalyticsPanel and closeUserAnalyticsBtn are already declared at top scope.
+            const analyticsUserName = document.getElementById('analyticsUserName');
+            const analyticsTotalLeads = document.getElementById('analyticsTotalLeads');
+            const userAnalyticsBody = document.getElementById('userAnalyticsBody');
+
+            // Open Interest Analytics Panel
+            window.openUserAnalytics = async function (userId, userName) {
+                try {
+                    analyticsUserName.textContent = userName;
+                    userAnalyticsBody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 2rem;">Loading...</td></tr>';
+
+                    // Open panel
+                    userAnalyticsPanel.classList.add('open');
+                    overlay.classList.add('show');
+
+                    // Check if download button exists, if not create it
+                    const header = userAnalyticsPanel.querySelector('.panel-header');
+                    if (!header.querySelector('#downloadAnalyticsPdfBtn')) {
+                        const downloadBtn = document.createElement('button');
+                        downloadBtn.id = 'downloadAnalyticsPdfBtn';
+                        downloadBtn.className = 'btn btn-primary';
+                        downloadBtn.style.marginLeft = 'auto';
+                        downloadBtn.innerHTML = '<i class="fas fa-file-pdf"></i> Download PDF';
+                        downloadBtn.onclick = () => downloadAnalyticsPDF(userName);
+                        header.appendChild(downloadBtn);
+                    } else {
+                        // Update onclick to use current userName
+                        const downloadBtn = header.querySelector('#downloadAnalyticsPdfBtn');
+                        downloadBtn.onclick = () => downloadAnalyticsPDF(userName);
+                    }
+
+                    // Fetch user interests
+                    const token = localStorage.getItem('token');
+                    // Use dynamic API base if possible, or keep hardcoded for now if backend is fixed
+                    const base = window.API_BASE_URL || 'https://project2-mj7h.onrender.com';
+                    const response = await fetch(`${base}/api/analytics/user/${userId}`, {
+                        headers: { 'authorization': `Bearer ${token}` }
+                    });
+
+                    const data = await response.json();
+
+                    if (data.status === 'success' && data.data.leads) {
+                        window.allUserLeadsData = data.data.leads;
+                        // Reset filter to 'all'
+                        const timeFilters = document.querySelectorAll('#userAnalyticsTimeFilters .time-filter-btn');
+                        timeFilters.forEach(btn => btn.classList.remove('active'));
+                        if (timeFilters.length > 0) timeFilters[0].classList.add('active');
+
+                        renderUserAnalyticsTable(window.allUserLeadsData);
+                    } else {
+                        const errorMsg = data.message || data.msg || JSON.stringify(data);
+                        userAnalyticsBody.innerHTML = `<tr><td colspan="10" style="text-align: center; padding: 2rem; color: var(--danger);">Error: ${errorMsg}</td></tr>`;
+                    }
+                } catch (error) {
+                    console.error('Error fetching user interests:', error);
+                    userAnalyticsBody.innerHTML = `<tr><td colspan="10" style="text-align: center; padding: 2rem; color: var(--danger);">Error loading data: ${error.message}</td></tr>`;
+                }
+            };
+
+            // Setup Time Filters for User Analytics
+            document.querySelectorAll('#userAnalyticsTimeFilters .time-filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    // Update active class
+                    document.querySelectorAll('#userAnalyticsTimeFilters .time-filter-btn').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+
+                    if (!window.allUserLeadsData) return;
+
+                    const filter = e.target.getAttribute('data-time');
+                    const now = new Date();
+                    let filtered = window.allUserLeadsData;
+
+                    if (filter === 'today') {
+                        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                        filtered = window.allUserLeadsData.filter(lead => new Date(lead.clickedAt) >= todayStart);
+                    } else if (filter === 'week') {
+                        const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+                        filtered = window.allUserLeadsData.filter(lead => new Date(lead.clickedAt) >= weekAgo);
+                    } else if (filter === 'month') {
+                        const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+                        filtered = window.allUserLeadsData.filter(lead => new Date(lead.clickedAt) >= monthAgo);
+                    }
+
+                    renderUserAnalyticsTable(filtered);
+                });
+            });
+
+            function renderUserAnalyticsTable(leads) {
+                analyticsTotalLeads.textContent = leads.length;
+                window.currentLeadsData = leads; // For PDF download
+
+                if (leads.length === 0) {
+                    userAnalyticsBody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 2rem; color: var(--text-muted);">No leads found for this time period</td></tr>';
+                    return;
+                }
+
+                userAnalyticsBody.innerHTML = '';
+                leads.forEach(lead => {
+                    const row = userAnalyticsBody.insertRow();
+                    const prop = lead.propertyDetails || {};
+
+                    row.insertCell().textContent = lead.userId?.fullName || 'Unknown';
+                    row.insertCell().textContent = lead.userId?.mobileNumber || 'N/A';
+                    row.insertCell().textContent = prop.location || 'N/A';
+                    row.insertCell().textContent = prop.areaName || 'N/A';
+                    row.insertCell().textContent = prop.type || lead.propertyType || 'N/A';
+
+                    const priceCell = row.insertCell();
+                    priceCell.textContent = prop.price ? `₹${prop.price.toLocaleString('en-IN')}` : 'N/A';
+
+                    row.insertCell().textContent = prop.builderName || 'N/A';
+                    row.insertCell().textContent = prop.projectName || 'N/A';
+
+                    const reraDate = prop.reraRegistrationDate ? new Date(prop.reraRegistrationDate).toLocaleDateString('en-IN') : 'N/A';
+                    row.insertCell().textContent = reraDate;
+
+                    const time = lead.clickedAt ? new Date(lead.clickedAt).toLocaleString('en-IN') : 'N/A';
+                    row.insertCell().textContent = time;
+                });
+            }
+
+            // PDF Download Function
+            window.downloadAnalyticsPDF = function (userName) {
+                const leads = window.currentLeadsData || [];
+                if (leads.length === 0) {
+                    showCustomPopup("No data to download.");
+                    return;
+                }
+
+                try {
+                    const { jsPDF } = window.jspdf;
+                    const doc = new jsPDF('l', 'mm', 'a4'); // Landscape for more columns
+
+                    doc.setFontSize(18);
+                    doc.text(`Interest Report for ${userName}`, 14, 22);
+                    doc.setFontSize(11);
+                    doc.text(`Generated on: ${new Date().toLocaleDateString('en-IN')}`, 14, 30);
+                    doc.text(`Total Leads: ${leads.length}`, 14, 36);
+
+                    const tableData = leads.map(lead => {
+                        const prop = lead.propertyDetails || {};
+                        return [
+                            lead.userId?.fullName || 'Unknown',
+                            lead.userId?.mobileNumber || 'N/A',
+                            prop.location || 'N/A',
+                            prop.type || lead.propertyType || 'N/A',
+                            prop.price ? `₹${prop.price.toLocaleString('en-IN')}` : 'N/A',
+                            prop.builderName || 'N/A',
+                            prop.projectName || 'N/A',
+                            lead.clickedAt ? new Date(lead.clickedAt).toLocaleString('en-IN') : 'N/A'
+                        ];
+                    });
+
+                    doc.autoTable({
+                        head: [['Lead Name', 'Contact', 'Location', 'Type', 'Price', 'Builder', 'Project', 'Time']],
+                        body: tableData,
+                        startY: 40,
+                        styles: { fontSize: 8 },
+                        headStyles: { fillColor: [15, 23, 42] } // Dark blue header
+                    });
+
+                    doc.save(`Interest_Report_${userName.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`);
+                    showCustomPopup("✅ PDF downloaded successfully!");
+
+                } catch (error) {
+                    console.error("PDF Error:", error);
+                    showCustomPopup("❌ Error generating PDF: " + error.message);
+                }
+            };
+
+            // Close Interest Analytics Panel
+            if (closeUserAnalyticsBtn) {
+                closeUserAnalyticsBtn.addEventListener('click', () => {
+                    userAnalyticsPanel.classList.remove('open');
+                    overlay.classList.remove('show');
+                });
+            }
+
+            // ==========================================
+            // EXCEL BULK PROPERTY IMPORT FUNCTIONALITY
+            // ==========================================
+
+            const excelUploadBtn = document.getElementById('excelUploadBtn');
+            const excelUploadPanel = document.getElementById('excelUploadPanel');
+            const closeExcelUploadBtn = document.getElementById('closeExcelUploadBtn');
+            const excelDropZone = document.getElementById('excelDropZone');
+            const excelFileInput = document.getElementById('excelFileInput');
+            const excelPreviewSection = document.getElementById('excelPreviewSection');
+            const excelPreviewBody = document.getElementById('excelPreviewBody');
+            const parsedRowsCount = document.getElementById('parsedRowsCount');
+            const confirmImportBtn = document.getElementById('confirmImportBtn');
+            const clearExcelBtn = document.getElementById('clearExcelBtn');
+            const importListingType = document.getElementById('importListingType');
+            
+            let parsedExcelProperties = [];
+
+            // Open/Close Event Listeners
+            if (excelUploadBtn) {
+                excelUploadBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (excelUploadPanel) {
+                        excelUploadPanel.classList.add('open');
+                        overlay.classList.add('show');
+                    }
+                });
+            }
+
+            if (closeExcelUploadBtn) {
+                closeExcelUploadBtn.addEventListener('click', () => {
+                    if (excelUploadPanel) excelUploadPanel.classList.remove('open');
+                    overlay.classList.remove('show');
+                    resetExcelUploadForm();
+                });
+            }
+
+            // Extend overlay click handler to close excel upload panel too
+            overlay.addEventListener('click', () => {
+                if (excelUploadPanel) excelUploadPanel.classList.remove('open');
+                resetExcelUploadForm();
+            });
+
+            // Drop zone click triggers file input
+            if (excelDropZone && excelFileInput) {
+                excelDropZone.addEventListener('click', () => {
+                    excelFileInput.click();
+                });
+
+                // Drag & Drop events
+                excelDropZone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    excelDropZone.style.borderColor = 'var(--text-main)';
+                    excelDropZone.style.background = 'rgba(201, 168, 108, 0.05)';
+                });
+
+                excelDropZone.addEventListener('dragleave', () => {
+                    excelDropZone.style.borderColor = 'var(--accent)';
+                    excelDropZone.style.background = 'var(--input-bg)';
+                });
+
+                excelDropZone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    excelDropZone.style.borderColor = 'var(--accent)';
+                    excelDropZone.style.background = 'var(--input-bg)';
+                    
+                    const files = e.dataTransfer.files;
+                    if (files.length > 0) {
+                        excelFileInput.files = files;
+                        handleExcelFileSelect(files[0]);
+                    }
+                });
+
+                excelFileInput.addEventListener('change', (e) => {
+                    if (e.target.files.length > 0) {
+                        handleExcelFileSelect(e.target.files[0]);
+                    }
+                });
+            }
+
+            // Reset Excel Form
+            function resetExcelUploadForm() {
+                if (excelFileInput) excelFileInput.value = '';
+                parsedExcelProperties = [];
+                if (excelPreviewSection) excelPreviewSection.style.display = 'none';
+                if (excelPreviewBody) excelPreviewBody.innerHTML = '';
+                if (parsedRowsCount) parsedRowsCount.textContent = '0';
+                if (excelDropZone) {
+                    excelDropZone.querySelector('p').textContent = 'Drag & Drop Excel file here or click to browse';
+                    excelDropZone.querySelector('i').style.transform = 'none';
+                    excelDropZone.querySelector('i').style.color = 'var(--accent)';
+                }
+            }
+
+            if (clearExcelBtn) {
+                clearExcelBtn.addEventListener('click', resetExcelUploadForm);
+            }
+
+            // Map Excel header columns intelligently
+            const columnMappings = {
+                projectName: ['project name', 'projectname', 'project', 'name', 'title'],
+                builderName: ['builder name', 'buildername', 'builder'],
+                location: ['location', 'city', 'region'],
+                area: ['area', 'sector', 'locality', 'sub-location'],
+                propertyType: ['flat type(bhk)', 'flat type', 'property type', 'propertytype', 'bhk', 'type'],
+                carpetArea: ['carpet area', 'carpetarea', 'build up area', 'builduparea', 'area (sqft)', 'size'],
+                price: ['price', 'cost', 'amount'],
+                contact: ['contact no.', 'contact no', 'phone no.', 'phone no', 'mobile', 'mobile no', 'contact', 'phone']
+            };
+
+            function findMappedColumn(rowObject, key) {
+                const candidates = columnMappings[key];
+                const rowKeys = Object.keys(rowObject);
+                
+                for (let cand of candidates) {
+                    // Try exact match case insensitive
+                    const foundKey = rowKeys.find(k => k.toLowerCase().trim() === cand.toLowerCase());
+                    if (foundKey) return rowObject[foundKey];
+                }
+                return '';
+            }
+
+            // Parse Excel File
+            function handleExcelFileSelect(file) {
+                if (!file) return;
+
+                // Update Drop zone display
+                if (excelDropZone) {
+                    excelDropZone.querySelector('p').innerHTML = `Selected file: <strong style="color: var(--accent);">${file.name}</strong>`;
+                    excelDropZone.querySelector('i').style.transform = 'scale(1.1)';
+                    excelDropZone.querySelector('i').style.color = '#27ae60';
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const data = new Uint8Array(e.target.result);
+                        const workbook = XLSX.read(data, { type: 'array', cellDates: true });
+
+                        if (workbook.SheetNames.length === 0) {
+                            showCustomPopup("❌ Excel file is empty.");
+                            return;
+                        }
+
+                        // Intelligent default sheet selection: search for 'Project Detail'
+                        let sheetName = workbook.SheetNames.find(name => name.toLowerCase().includes('project detail')) || workbook.SheetNames[0];
+                        const sheet = workbook.Sheets[sheetName];
+                        
+                        // Parse sheet into JSON objects
+                        const rows = XLSX.utils.sheet_to_json(sheet, { raw: false, defval: '' });
+                        if (rows.length === 0) {
+                            showCustomPopup(`❌ Sheet "${sheetName}" contains no data.`);
+                            return;
+                        }
+
+                        parsedExcelProperties = [];
+                        if (excelPreviewBody) excelPreviewBody.innerHTML = '';
+
+                        rows.forEach((row, index) => {
+                            // Extract values mapping columns
+                            const projectName = findMappedColumn(row, 'projectName');
+                            const builderName = findMappedColumn(row, 'builderName');
+                            const location = findMappedColumn(row, 'location');
+                            const area = findMappedColumn(row, 'area');
+                            const propertyType = findMappedColumn(row, 'propertyType');
+                            const carpetArea = findMappedColumn(row, 'carpetArea');
+                            const price = findMappedColumn(row, 'price');
+                            const contact = findMappedColumn(row, 'contact');
+
+                            // We only add rows that have at least a Project Name or Contact to skip empty rows
+                            if (projectName || contact) {
+                                const propObj = {
+                                    projectName,
+                                    builderName,
+                                    location,
+                                    area,
+                                    propertyType,
+                                    carpetArea,
+                                    price,
+                                    contact
+                                };
+
+                                parsedExcelProperties.push(propObj);
+
+                                // Append to preview table
+                                if (excelPreviewBody && index < 20) { // Limit live preview to first 20 rows for rendering speed
+                                    const tr = document.createElement('tr');
+                                    tr.style.borderBottom = '1px solid rgba(255, 255, 255, 0.05)';
+                                    tr.innerHTML = `
+                                        <td style="padding: 0.75rem 1rem; color: var(--text-muted);">${index + 2}</td>
+                                        <td style="padding: 0.75rem 1rem; font-weight: 500;">${projectName || '<span style="color: var(--danger);">Missing</span>'}</td>
+                                        <td style="padding: 0.75rem 1rem;">${contact || '<span style="color: var(--danger);">Missing</span>'}</td>
+                                        <td style="padding: 0.75rem 1rem; color: var(--accent);">${price || '<span style="color: var(--danger);">Missing</span>'}</td>
+                                    `;
+                                    excelPreviewBody.appendChild(tr);
+                                }
+                            }
+                        });
+
+                        if (parsedExcelProperties.length > 20 && excelPreviewBody) {
+                            const tr = document.createElement('tr');
+                            tr.innerHTML = `<td colspan="4" style="text-align: center; padding: 0.75rem; color: var(--text-muted); font-style: italic;">...and ${parsedExcelProperties.length - 20} more rows</td>`;
+                            excelPreviewBody.appendChild(tr);
+                        }
+
+                        if (parsedRowsCount) parsedRowsCount.textContent = parsedExcelProperties.length;
+                        if (excelPreviewSection) excelPreviewSection.style.display = 'block';
+
+                    } catch (err) {
+                        console.error("Excel parse error:", err);
+                        showCustomPopup("❌ Error parsing Excel file: " + err.message);
+                    }
+                };
+                reader.readAsArrayBuffer(file);
+            }
+
+            // Submit / Confirm Import
+            if (confirmImportBtn) {
+                confirmImportBtn.addEventListener('click', async () => {
+                    if (parsedExcelProperties.length === 0) {
+                        showCustomPopup("❌ No parsed properties to import. Please select a valid Excel file.");
+                        return;
+                    }
+
+                    const type = importListingType.value;
+                    const token = localStorage.getItem("token");
+
+                    if (!token) {
+                        showCustomPopup("❌ Authorization error. Please log in again.");
+                        return;
+                    }
+
+                    try {
+                        confirmImportBtn.disabled = true;
+                        confirmImportBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Importing...';
+
+                        const response = await fetch(`${API_BASE_URL}/api/properties/bulk-import`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'authorization': `Bearer ${token}`
+                            },
+                            body: JSON.stringify({
+                                type,
+                                properties: parsedExcelProperties
+                            })
+                        });
+
+                        const result = await response.json();
+                        if (!response.ok) throw new Error(result.message || "Bulk import failed.");
+
+                        // Show detailed rich results popup
+                        const summary = result.summary;
+                        let detailMsg = `📊 <strong>Import Summary:</strong><br>`;
+                        detailMsg += `• Total Processed: ${summary.total}<br>`;
+                        detailMsg += `• Successful Imports: <span style="color: #27ae60; font-weight: 700;">${summary.imported}</span><br>`;
+                        detailMsg += `• Skipped (Duplicates): <span style="color: var(--accent); font-weight: 700;">${summary.skipped}</span><br>`;
+                        detailMsg += `• Failed Rows: <span style="color: var(--danger); font-weight: 700;">${summary.failed}</span><br>`;
+
+                        if (summary.failed > 0) {
+                            detailMsg += `<br>⚠️ <strong>First few failures/skips:</strong><br>`;
+                            const errorReports = result.results.filter(r => r.status !== 'success').slice(0, 5);
+                            errorReports.forEach(err => {
+                                detailMsg += `Row ${err.row} (${err.projectName}): ${err.message}<br>`;
+                            });
+                        }
+
+                        // Display the report custom popup
+                        showCustomPopup(detailMsg, false, () => {
+                            excelUploadPanel.classList.remove('open');
+                            overlay.classList.remove('show');
+                            resetExcelUploadForm();
+                            if (typeof fetchUsers === 'function') fetchUsers(); // Refresh background tables
+                        });
+
+                        // Set custom popup text alignment to left for readability of the report
+                        const popupMessage = document.getElementById('popup-message');
+                        if (popupMessage) {
+                            popupMessage.style.textAlign = 'left';
+                            popupMessage.style.lineHeight = '1.6';
+                        }
+
+                    } catch (err) {
+                        showCustomPopup("❌ " + err.message);
+                    } finally {
+                        confirmImportBtn.disabled = false;
+                        confirmImportBtn.innerHTML = '<i class="fas fa-check"></i> Import Listings';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
