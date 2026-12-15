@@ -3,9 +3,13 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
-console.log(`Email Service: Initializing with Resend API`);
+console.log(
+  resend
+    ? "Email Service: Initializing with Resend API"
+    : "⚠️  Resend API key missing in .env. Email sending via Resend is disabled."
+);
 
 /**
  * Sends an interest email to the property owner/builder.
@@ -16,7 +20,7 @@ console.log(`Email Service: Initializing with Resend API`);
  */
 export const sendInterestEmail = async (to, senderMobile, propertyInfo, senderEmail = null, senderName = "A user", builderName = "Builder") => {
     try {
-        if (!process.env.RESEND_API_KEY) {
+        if (!resend || !process.env.RESEND_API_KEY) {
             console.error("❌ Resend API Key missing in .env");
             return { success: false, error: "Missing API Key in .env" };
         }
