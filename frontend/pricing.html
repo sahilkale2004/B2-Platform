@@ -688,7 +688,7 @@
         const res = await fetch(`${API_BASE_URL}/api/subscription/create-subscription-order`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mobileNumber, plan }),
+          body: JSON.stringify({ mobileNumber, plan: planType }),
         });
 
         const data = await res.json();

@@ -16,7 +16,8 @@ const seedPlans = async () => {
         priorityLevel: 3,
         durationInDays: 30,
         description: "Premium visibility and top priority",
-        features: ["Top Query Priority", "Unlimited Leads", "Premium Support"]
+        features: ["Top Query Priority", "Unlimited Leads", "Premium Support"],
+        isActive: true
       },
       {
         plan: "gold",
@@ -24,7 +25,8 @@ const seedPlans = async () => {
         priorityLevel: 2,
         durationInDays: 30,
         description: "Standard plan for active builders",
-        features: ["High Priority", "50 Leads", "Email Support"]
+        features: ["High Priority", "50 Leads", "Email Support"],
+        isActive: true
       },
       {
         plan: "silver",
@@ -32,7 +34,8 @@ const seedPlans = async () => {
         priorityLevel: 1,
         durationInDays: 30,
         description: "Basic plan for starters",
-        features: ["Standard Priority", "20 Leads"]
+        features: ["Standard Priority", "20 Leads"],
+        isActive: true
       },
       {
         plan: "free",
@@ -49,7 +52,7 @@ const seedPlans = async () => {
       await SubscriptionPlan.updateOne(
         { plan: planData.plan },
         { $set: planData },
-        { upsert: true }
+        { upsert: true, setDefaultsOnInsert: true }
       );
       console.log(`Processed plan: ${planData.plan}`);
     }

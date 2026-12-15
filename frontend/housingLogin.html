@@ -1177,7 +1177,11 @@
       renderLoginForm();
     }
 
-    document.addEventListener('DOMContentLoaded', setupFirebaseAndForms);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupFirebaseAndForms);
+    } else {
+      setupFirebaseAndForms();
+    }
 
     function showCustomPopup(message, title = "Notification", onOk = null, showClose = false) {
       const overlay = document.getElementById('custom-popup-overlay');
