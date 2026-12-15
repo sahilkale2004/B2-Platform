@@ -11,19 +11,19 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.dsabuilder.online/commercialProperties.html">
+    <meta property="og:url" content="https://b2-platform-frontend.vercel.app/commercialProperties.html">
     <meta property="og:title" content="Commercial Properties in Mumbai | DSA BUILDER">
     <meta property="og:description" content="Premium commercial spaces in Mumbai. Find offices, shops, and more with DSA BUILDER.">
-    <meta property="og:image" content="https://www.dsabuilder.online/img/DSA.png">
+    <meta property="og:image" content="https://b2-platform-frontend.vercel.app/img/DSA.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://www.dsabuilder.online/commercialProperties.html">
+    <meta property="twitter:url" content="https://b2-platform-frontend.vercel.app/commercialProperties.html">
     <meta property="twitter:title" content="Commercial Properties | DSA BUILDER">
     <meta property="twitter:description" content="Premium commercial spaces in Mumbai. Find offices, shops, and more.">
-    <meta property="twitter:image" content="https://www.dsabuilder.online/img/DSA.png">
+    <meta property="twitter:image" content="https://b2-platform-frontend.vercel.app/img/DSA.png">
 
-    <link rel="canonical" href="https://www.dsabuilder.online/commercialProperties.html">
+    <link rel="canonical" href="https://b2-platform-frontend.vercel.app/commercialProperties.html">
     <title>Commercial Offices & Shops for Sale/Rent in Mumbai | DSA BUILDER</title>
 
     <!-- Fonts & Icons -->
@@ -1292,7 +1292,8 @@
             }
 
             async function fetchProperties() {
-                const BASE_URL = `${window.API_BASE_URL || 'http://localhost:3000'}/api/commercial`;
+                const fallbackApi = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:3000' : 'https://b2-platform.onrender.com';
+                const BASE_URL = `${window.API_BASE_URL || fallbackApi}/api/commercial`;
                 try {
                     const response = await fetch(`${BASE_URL}/all-public`, {
                         headers: { 'Content-Type': 'application/json', 'authorization': `Bearer ${token}` }

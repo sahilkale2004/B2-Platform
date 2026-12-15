@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.dsabuilder.online/sitemap.xml
+Sitemap: https://b2-platform-frontend.vercel.app/sitemap.xml

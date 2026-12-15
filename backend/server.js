@@ -45,7 +45,24 @@ if (process.env.NODE_ENV === "production") {
 // Apply global limiter to all routes
 app.use(globalLimiter);
 
-app.use(cors());
+const allowedOrigins = [
+  "https://b2-platform-frontend.vercel.app",
+  "http://localhost:3000",
+  "http://127.0.0.1:3000",
+  "http://127.0.0.1:5500",
+  process.env.FRONTEND_URL?.replace(/\/+$/, ""),
+].filter(Boolean);
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin) || origin.endsWith(".vercel.app")) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
+  credentials: true,
+}));
 app.use(express.json());
 app.use(cookieParser());
 
